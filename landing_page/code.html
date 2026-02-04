@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AutoApply AI - Automated Job Applications</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2632",
+                        "text-main-light": "#111418",
+                        "text-main-dark": "#ffffff",
+                        "text-sub-light": "#617589",
+                        "text-sub-dark": "#9ca3af",
+                        "border-light": "#dbe0e6",
+                        "border-dark": "#2d3748",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main-light dark:text-text-main-dark antialiased">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex w-full flex-col border-b border-border-light dark:border-border-dark bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-sm">
+<div class="flex items-center justify-between px-6 py-3 lg:px-10 xl:px-40">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined" style="font-size: 32px;">rocket_launch</span>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em] text-text-main-light dark:text-text-main-dark">AutoApply AI</h2>
+</div>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+<div class="flex items-center gap-6 lg:gap-9">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">How it works</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Success Stories</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-10 px-6 bg-primary hover:bg-blue-600 text-white text-sm font-bold transition-colors">
+<span class="truncate">Get Started</span>
+</button>
+</div>
+<!-- Mobile Menu Icon -->
+<button class="md:hidden text-text-main-light dark:text-text-main-dark">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="flex flex-col items-center">
+<!-- Hero Section -->
+<section class="w-full max-w-7xl px-6 lg:px-10 xl:px-40 py-12 lg:py-20">
+<div class="@container">
+<div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
+<div class="flex flex-1 flex-col gap-6 lg:gap-8">
+<div class="flex flex-col gap-4 text-left">
+<h1 class="text-4xl font-black leading-tight tracking-[-0.033em] text-text-main-light dark:text-text-main-dark sm:text-5xl lg:text-6xl">
+                                    AI that applies to jobs <span class="text-primary">for you</span>
+</h1>
+<h2 class="text-lg font-normal leading-relaxed text-text-sub-light dark:text-text-sub-dark sm:text-xl">
+                                    Stop wasting hours filling out applications. Our intelligent bot finds relevant roles, optimizes your resume for ATS, and submits applications automatically while you sleep.
+                                </h2>
+</div>
+<div class="flex flex-wrap gap-4">
+<button class="flex h-12 min-w-[120px] cursor-pointer items-center justify-center rounded-lg bg-primary px-8 text-base font-bold text-white shadow-lg shadow-blue-500/20 hover:bg-blue-600 hover:shadow-blue-500/30 transition-all">
+<span class="truncate">Start Free Trial</span>
+</button>
+<button class="flex h-12 min-w-[120px] cursor-pointer items-center justify-center rounded-lg bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark px-8 text-base font-bold text-text-main-light dark:text-text-main-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
+<span class="truncate">View Demo</span>
+</button>
+</div>
+<div class="flex items-center gap-4 text-sm text-text-sub-light dark:text-text-sub-dark">
+<div class="flex -space-x-2">
+<div class="h-8 w-8 rounded-full border-2 border-white dark:border-surface-dark bg-gray-200 bg-cover bg-center" data-alt="User avatar 1" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAI_-eabsKe9m_-08qIxR59Q_4SHqFzu5dQjky7Udi9lNBEyf76SjjQpuvE2gpUoUyOxBU-dfeAVNN82JJrFlWMXAwwT6eKs_f-AnpabZk9K2IDH1UlPNE4KRe6NHJ6BADjpgjtdDMLuyaYkUR0gFbu5Ows2cEObtiAz446kne0Ztz30j2TlRpjo1bTVTUNG74K1RcOo2tYL32paeE3RU0m4XosmmaMSkjpS_KM6tw3faAtpUQJuHFtGX3f3tVUdrjJFLg8gs0LL-E");'></div>
+<div class="h-8 w-8 rounded-full border-2 border-white dark:border-surface-dark bg-gray-200 bg-cover bg-center" data-alt="User avatar 2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCBYXjnpe5zhG22yjxQcojxnJAffrkFWeOEkq6ik3F7l50IRVtnH0PCzGLeD8ddyuqhUtDK56Sgi9ZBk-oNksD7pNyMQt3pF52MHsmQ38FCEY_ShgfFlfcSI-ImoGrk1g6K3jG0CILBJOVo2xfe3PgFUPWc85d9uCfj7Af2hy6O0XA8dYQqV1xOYGLqd_3Q7yQz7ynr6jZlFtRh1rtd68GmyZFXvA-F_Gl8SwUww9vX4bEpc4AS7wMQJY5JASnFakk9oL-ImMYep_s");'></div>
+<div class="h-8 w-8 rounded-full border-2 border-white dark:border-surface-dark bg-gray-200 bg-cover bg-center" data-alt="User avatar 3" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDcUSR9XwJhxoIEsh5asRDZzR0MDm3I78ws1uyWTxxH3Dw_wLKqmTCr-vkJOdLLhV_pS95v8GF-fhDvT0h6U0h19BnHPYCH8O8ANuZ4ZaDqR6c-tz6YcSZ621xJN7mNOzDHYYUimNY1Y9BX4V03td3f8huxRYskbOlKkovyxVJmFE12uT9ePej-Bk-27eDQKfabXrmdCFPTgyJ4DKJjXI8goDoR_D9zM_YlcSsiR5YbAxuw6VPUTlHyCGgOpb6iNW8btpvGOsbtLHk");'></div>
+</div>
+<p>Trusted by 10,000+ job seekers</p>
+</div>
+</div>
+<div class="flex-1 w-full lg:w-auto">
+<div class="relative w-full aspect-[4/3] rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 dark:from-gray-800 dark:to-gray-900 border border-border-light dark:border-border-dark shadow-2xl overflow-hidden group">
+<!-- Mockup Content -->
+<div class="absolute inset-0 flex flex-col p-6">
+<!-- Fake Header -->
+<div class="flex items-center justify-between mb-6">
+<div class="h-8 w-32 bg-white dark:bg-surface-dark rounded-md shadow-sm"></div>
+<div class="flex gap-2">
+<div class="h-8 w-8 bg-white dark:bg-surface-dark rounded-full shadow-sm"></div>
+<div class="h-8 w-8 bg-primary rounded-full shadow-sm"></div>
+</div>
+</div>
+<!-- Fake Body -->
+<div class="flex gap-4 h-full">
+<div class="w-1/4 h-full bg-white dark:bg-surface-dark rounded-lg shadow-sm hidden sm:block opacity-60"></div>
+<div class="flex-1 h-full bg-white dark:bg-surface-dark rounded-lg shadow-sm p-4 flex flex-col gap-3">
+<div class="flex justify-between items-center pb-2 border-b border-gray-100 dark:border-gray-700">
+<div class="h-6 w-1/3 bg-gray-100 dark:bg-gray-700 rounded"></div>
+<div class="h-6 w-20 bg-green-100 dark:bg-green-900 rounded-full"></div>
+</div>
+<div class="space-y-2">
+<div class="h-12 w-full bg-gray-50 dark:bg-gray-800 rounded flex items-center px-3 gap-3">
+<div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full"></div>
+<div class="h-4 w-1/2 bg-gray-200 dark:bg-gray-600 rounded"></div>
+</div>
+<div class="h-12 w-full bg-gray-50 dark:bg-gray-800 rounded flex items-center px-3 gap-3">
+<div class="w-8 h-8 bg-purple-100 dark:bg-purple-900 rounded-full"></div>
+<div class="h-4 w-2/3 bg-gray-200 dark:bg-gray-600 rounded"></div>
+</div>
+<div class="h-12 w-full bg-gray-50 dark:bg-gray-800 rounded flex items-center px-3 gap-3">
+<div class="w-8 h-8 bg-orange-100 dark:bg-orange-900 rounded-full"></div>
+<div class="h-4 w-1/3 bg-gray-200 dark:bg-gray-600 rounded"></div>
+</div>
+</div>
+<div class="mt-auto h-24 bg-blue-50 dark:bg-blue-900/20 rounded border border-blue-100 dark:border-blue-800 flex flex-col justify-center items-center text-center p-2">
+<div class="text-primary font-bold text-2xl">127</div>
+<div class="text-xs text-text-sub-light dark:text-text-sub-dark">Applications sent today</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/20 blur-[60px] rounded-full pointer-events-none"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Section (Trust/Why) -->
+<section class="w-full bg-surface-light dark:bg-surface-dark py-16 lg:py-24 border-y border-border-light dark:border-border-dark">
+<div class="max-w-7xl mx-auto px-6 lg:px-10 xl:px-40 flex flex-col gap-12">
+<div class="flex flex-col gap-4 max-w-2xl">
+<h2 class="text-3xl font-bold leading-tight text-text-main-light dark:text-text-main-dark sm:text-4xl">
+                            Why trust your job search to AI?
+                        </h2>
+<p class="text-lg text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                            Our technology maximizes your chances of getting hired by navigating complex hiring systems efficiently and presenting you in the best light.
+                        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Feature 1 -->
+<div class="group flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark p-6 transition-all hover:shadow-md hover:border-primary/50">
+<div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined" style="font-size: 28px;">description</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-xl font-bold text-text-main-light dark:text-text-main-dark">ATS Optimization</h3>
+<p class="text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                                    We tailor your resume keywords for every single application to pass screening bots and reach human recruiters.
+                                </p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="group flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark p-6 transition-all hover:shadow-md hover:border-primary/50">
+<div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined" style="font-size: 28px;">track_changes</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-xl font-bold text-text-main-light dark:text-text-main-dark">Smart Matching</h3>
+<p class="text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                                    Our algorithm learns your preferences to find jobs that truly match your skills, culture fit, and salary expectations.
+                                </p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="group flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark p-6 transition-all hover:shadow-md hover:border-primary/50">
+<div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined" style="font-size: 28px;">schedule</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-xl font-bold text-text-main-light dark:text-text-main-dark">24/7 Application</h3>
+<p class="text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                                    The bot works while you sleep, ensuring you're one of the first applicants for new postings, maximizing visibility.
+                                </p>
+</div>
+</div>
+</div>
+<div class="w-full flex justify-start">
+<button class="flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
+                            Learn more about our technology
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="w-full max-w-7xl px-6 lg:px-10 xl:px-40 py-16 lg:py-24">
+<div class="flex flex-col gap-10">
+<div class="flex flex-col items-center text-center gap-4">
+<div class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Simple Process</div>
+<h2 class="text-3xl font-bold leading-tight text-text-main-light dark:text-text-main-dark sm:text-4xl">How it works</h2>
+<p class="max-w-2xl text-text-sub-light dark:text-text-sub-dark">Get set up in less than 5 minutes and let the AI handle the rest.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Step 1 -->
+<div class="relative flex flex-col gap-4 p-6 rounded-xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-sm">
+<div class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm shadow-md">1</div>
+<div class="text-primary mb-2">
+<span class="material-symbols-outlined" style="font-size: 40px;">account_circle</span>
+</div>
+<h3 class="text-lg font-bold text-text-main-light dark:text-text-main-dark">Connect Profile</h3>
+<p class="text-sm text-text-sub-light dark:text-text-sub-dark">Upload your resume and link your LinkedIn profile securely to build your digital persona.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative flex flex-col gap-4 p-6 rounded-xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-sm">
+<div class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm shadow-md">2</div>
+<div class="text-primary mb-2">
+<span class="material-symbols-outlined" style="font-size: 40px;">tune</span>
+</div>
+<h3 class="text-lg font-bold text-text-main-light dark:text-text-main-dark">Set Preferences</h3>
+<p class="text-sm text-text-sub-light dark:text-text-sub-dark">Define your desired role, salary expectations, remote options, and preferred industries.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative flex flex-col gap-4 p-6 rounded-xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-sm">
+<div class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm shadow-md">3</div>
+<div class="text-primary mb-2">
+<span class="material-symbols-outlined" style="font-size: 40px;">travel_explore</span>
+</div>
+<h3 class="text-lg font-bold text-text-main-light dark:text-text-main-dark">AI Searches</h3>
+<p class="text-sm text-text-sub-light dark:text-text-sub-dark">Our AI scans thousands of job boards, customizes your application, and applies instantly.</p>
+</div>
+<!-- Step 4 -->
+<div class="relative flex flex-col gap-4 p-6 rounded-xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-sm">
+<div class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm shadow-md">4</div>
+<div class="text-primary mb-2">
+<span class="material-symbols-outlined" style="font-size: 40px;">mark_email_read</span>
+</div>
+<h3 class="text-lg font-bold text-text-main-light dark:text-text-main-dark">Get Interviews</h3>
+<p class="text-sm text-text-sub-light dark:text-text-sub-dark">Sit back and watch the interview invites roll into your inbox. Only step in when needed.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="w-full px-6 lg:px-10 xl:px-40 pb-20 pt-10">
+<div class="relative overflow-hidden rounded-2xl bg-primary px-6 py-16 text-center shadow-2xl lg:px-12">
+<!-- Background decoration -->
+<div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+<div class="absolute top-[-50%] left-[-20%] w-[500px] h-[500px] rounded-full bg-white blur-[100px]"></div>
+<div class="absolute bottom-[-50%] right-[-20%] w-[500px] h-[500px] rounded-full bg-white blur-[100px]"></div>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-6 max-w-3xl mx-auto">
+<h2 class="text-3xl font-black leading-tight text-white sm:text-4xl">
+                            Ready to land your dream job?
+                        </h2>
+<p class="text-lg font-medium text-blue-100 max-w-xl">
+                            Join thousands of professionals who have automated their job search. Start your 7-day free trial today.
+                        </p>
+<div class="flex flex-col w-full sm:flex-row gap-4 justify-center mt-4">
+<button class="flex h-12 items-center justify-center rounded-lg bg-white px-8 text-base font-bold text-primary shadow-lg transition-transform hover:scale-105">
+                                Start Free Trial
+                            </button>
+<button class="flex h-12 items-center justify-center rounded-lg border border-white/30 bg-white/10 px-8 text-base font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20">
+                                Contact Sales
+                            </button>
+</div>
+<p class="text-sm text-blue-200 mt-2">No credit card required for demo</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-light dark:bg-surface-dark border-t border-border-light dark:border-border-dark py-12 px-6 lg:px-10 xl:px-40">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+<div class="col-span-2 lg:col-span-2">
+<div class="flex items-center gap-2 text-primary mb-4">
+<span class="material-symbols-outlined" style="font-size: 24px;">rocket_launch</span>
+<span class="text-lg font-bold text-text-main-light dark:text-text-main-dark">AutoApply AI</span>
+</div>
+<p class="text-sm text-text-sub-light dark:text-text-sub-dark max-w-xs mb-6">
+                        Automating the job hunt so you can focus on preparing for the interviews that matter.
+                    </p>
+<div class="flex gap-4">
+<a class="text-text-sub-light hover:text-primary dark:text-text-sub-dark dark:hover:text-primary" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-text-sub-light hover:text-primary dark:text-text-sub-dark dark:hover:text-primary" href="#"><span class="material-symbols-outlined">chat</span></a>
+<a class="text-text-sub-light hover:text-primary dark:text-text-sub-dark dark:hover:text-primary" href="#"><span class="material-symbols-outlined">rss_feed</span></a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-text-main-light dark:text-text-main-dark">Product</h4>
+<a class="text-sm text-text-sub-light hover:text-primary dark:text-text-sub-dark" href="#">Features</a>
+<a class="text-sm text-text-sub-light hover:text-primary dark:text-text-sub-dark" href="#">Pricing</a>
+<a class="text-sm text-text-sub-light hover:text-primary dark:text-text-sub-dark" href="#">Success Stories</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-text-main-light dark:text-text-main-dark">Company</h4>
+<a class="text-sm text-text-sub-light hover:text-primary dark:text-text-sub-dark" href="#">About Us</a>
+<a class="text-sm text-text-sub-light hover:text-primary dark:text-text-sub-dark" href="#">Careers</a>
+<a class="text-sm text-text-sub-light hover:text-primary dark:text-text-sub-dark" href="#">Blog</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-text-main-light dark:text-text-main-dark">Support</h4>
+<a class="text-sm text-text-sub-light hover:text-primary dark:text-text-sub-dark" href="#">Help Center</a>
+<a class="text-sm text-text-sub-light hover:text-primary dark:text-text-sub-dark" href="#">Terms of Service</a>
+<a class="text-sm text-text-sub-light hover:text-primary dark:text-text-sub-dark" href="#">Privacy Policy</a>
+</div>
+</div>
+<div class="pt-8 border-t border-border-light dark:border-border-dark flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-sm text-text-sub-light dark:text-text-sub-dark">© 2024 AutoApply AI. All rights reserved.</p>
+<div class="flex gap-6">
+<span class="text-sm text-text-sub-light dark:text-text-sub-dark">English (US)</span>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

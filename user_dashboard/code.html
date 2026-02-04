@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JobHunter AI - Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Noto+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#137fec",
+                "background-light": "#f6f7f8",
+                "background-dark": "#101922",
+                "surface-light": "#ffffff",
+                "surface-dark": "#18232e",
+                "border-light": "#dbe0e6",
+                "border-dark": "#2b3a4a",
+                "text-main-light": "#111418",
+                "text-main-dark": "#ffffff",
+                "text-sec-light": "#617589",
+                "text-sec-dark": "#93a2b7",
+              },
+              fontFamily: {
+                "display": ["Inter", "sans-serif"],
+                "body": ["Noto Sans", "sans-serif"],
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+        /* Custom Scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Sidebar -->
+<aside class="w-72 bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark flex-col hidden md:flex transition-colors duration-200">
+<div class="flex flex-col h-full p-4 justify-between">
+<!-- Header & Nav -->
+<div class="flex flex-col gap-6">
+<!-- User Profile/Logo Area -->
+<div class="flex gap-3 items-center px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 shadow-sm ring-1 ring-border-light dark:ring-border-dark" data-alt="Abstract geometric avatar gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCG9qfaGfdY579irG3AFEGDzJHN8GMHTpREN6XPZu7Ru8l955yyq_Bl9ApMYSVrpIrHVCPVtqdlDoDOgPfrNDKkwVD1uhW0wkqaANDRE2ZDR5xggvc9tz6hN-Nz_UHWQJLcIVwt68Ev59ZyDutnjIAWnEOeR3Qee18yynjdqUJB06RqTmw8ncDRyWjse0yXjjpBt9J6edDguJLxa-ncOhL7-Mgd1hor22ZP44nGsqzew5E1gA0XV6S647bpCFajVdlhGOfOX1ZpigE");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-main-light dark:text-text-main-dark text-base font-bold leading-normal">JobHunter AI</h1>
+<p class="text-text-sec-light dark:text-text-sec-dark text-xs font-normal leading-normal">Pro Plan Member</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-semibold leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-sec-light dark:text-text-sec-dark hover:text-text-main-light dark:hover:text-text-main-dark transition-colors" href="#">
+<span class="material-symbols-outlined">work</span>
+<p class="text-sm font-medium leading-normal">Jobs</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-sec-light dark:text-text-sec-dark hover:text-text-main-light dark:hover:text-text-main-dark transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<p class="text-sm font-medium leading-normal">Resume Builder</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-sec-light dark:text-text-sec-dark hover:text-text-main-light dark:hover:text-text-main-dark transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<p class="text-sm font-medium leading-normal">Interviews</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-sec-light dark:text-text-sec-dark hover:text-text-main-light dark:hover:text-text-main-dark transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+</div>
+<!-- Upgrade CTA -->
+<div class="mt-auto">
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-11 px-4 bg-primary hover:bg-blue-600 text-white text-sm font-bold leading-normal tracking-[0.015em] transition-all shadow-md shadow-blue-500/20">
+<span class="truncate">Upgrade Plan</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-y-auto">
+<!-- Mobile Header (Visible only on small screens) -->
+<div class="md:hidden flex items-center justify-between p-4 bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark">
+<div class="font-bold text-lg">JobHunter AI</div>
+<button class="text-text-main-light dark:text-text-main-dark">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<!-- Dashboard Content Container -->
+<div class="max-w-[1200px] w-full mx-auto p-4 md:p-8 flex flex-col gap-8">
+<!-- Page Heading -->
+<header class="flex flex-col gap-2">
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-text-main-light dark:text-text-main-dark text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">Welcome back, Alex!</h1>
+<p class="text-text-sec-light dark:text-text-sec-dark text-base font-normal leading-normal">Here is an overview of your job search progress.</p>
+</div>
+<div class="flex items-center gap-2">
+<p class="text-sm font-medium text-text-sec-light dark:text-text-sec-dark">Last updated: Just now</p>
+<button class="text-primary hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined text-xl">refresh</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Stats Row -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Stat 1 -->
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-text-sec-light dark:text-text-sec-dark text-base font-medium leading-normal">Applications Sent</p>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded-lg">send</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<p class="text-text-main-light dark:text-text-main-dark tracking-tight text-3xl font-bold leading-tight">124</p>
+<span class="inline-flex items-center gap-1 text-[#078838] dark:text-[#4ade80] text-sm font-medium bg-green-500/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                12%
+                            </span>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-text-sec-light dark:text-text-sec-dark text-base font-medium leading-normal">Interviews Booked</p>
+<span class="material-symbols-outlined text-purple-500 bg-purple-500/10 p-1.5 rounded-lg">calendar_today</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<p class="text-text-main-light dark:text-text-main-dark tracking-tight text-3xl font-bold leading-tight">8</p>
+<span class="inline-flex items-center gap-1 text-[#078838] dark:text-[#4ade80] text-sm font-medium bg-green-500/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                2%
+                            </span>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-text-sec-light dark:text-text-sec-dark text-base font-medium leading-normal">Resume Score</p>
+<span class="material-symbols-outlined text-orange-500 bg-orange-500/10 p-1.5 rounded-lg">analytics</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<p class="text-text-main-light dark:text-text-main-dark tracking-tight text-3xl font-bold leading-tight">85<span class="text-lg text-text-sec-light dark:text-text-sec-dark font-normal">/100</span></p>
+<span class="inline-flex items-center gap-1 text-[#078838] dark:text-[#4ade80] text-sm font-medium bg-green-500/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+                                5pts
+                            </span>
+</div>
+</div>
+</section>
+<!-- Middle Section: Resume Health & Quick Actions -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8">
+<!-- Resume Health Widget -->
+<div class="lg:col-span-2 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-text-main-light dark:text-text-main-dark text-lg font-bold leading-tight tracking-[-0.015em]">Resume Health</h2>
+<button class="text-primary text-sm font-bold hover:underline">View Detailed Report</button>
+</div>
+<div class="flex flex-col gap-6">
+<!-- Main Progress Bar -->
+<div class="flex flex-col gap-3">
+<div class="flex gap-6 justify-between items-end">
+<div class="flex flex-col">
+<p class="text-text-main-light dark:text-text-main-dark text-base font-medium">Optimization Score</p>
+<p class="text-text-sec-light dark:text-text-sec-dark text-sm">Your resume is optimized for 85% of job matches.</p>
+</div>
+<p class="text-primary text-2xl font-bold">85%</p>
+</div>
+<div class="rounded-full bg-border-light dark:bg-border-dark h-3 overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-1000 ease-out" style="width: 85%;"></div>
+</div>
+</div>
+<!-- Sub-metrics Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-border-light dark:border-border-dark">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-green-500 text-xl">check_circle</span>
+<p class="text-sm font-medium text-text-main-light dark:text-text-main-dark">Keywords</p>
+</div>
+<p class="text-xs text-text-sec-light dark:text-text-sec-dark">Great keyword density</p>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-green-500 text-xl">check_circle</span>
+<p class="text-sm font-medium text-text-main-light dark:text-text-main-dark">Formatting</p>
+</div>
+<p class="text-xs text-text-sec-light dark:text-text-sec-dark">ATS-friendly format</p>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-orange-500 text-xl">warning</span>
+<p class="text-sm font-medium text-text-main-light dark:text-text-main-dark">Action Verbs</p>
+</div>
+<p class="text-xs text-text-sec-light dark:text-text-sec-dark">Use stronger verbs</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions Widget -->
+<div class="rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark p-6 shadow-sm flex flex-col h-full">
+<h2 class="text-text-main-light dark:text-text-main-dark text-lg font-bold leading-tight tracking-[-0.015em] mb-4">Quick Actions</h2>
+<div class="flex flex-col gap-3 flex-1">
+<button class="flex items-center gap-4 p-3 rounded-lg border border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark group transition-all text-left">
+<div class="bg-primary/10 text-primary p-2 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<p class="text-sm font-bold text-text-main-light dark:text-text-main-dark">Auto-Apply to Matches</p>
+<p class="text-xs text-text-sec-light dark:text-text-sec-dark">50+ new jobs found</p>
+</div>
+</button>
+<button class="flex items-center gap-4 p-3 rounded-lg border border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark group transition-all text-left">
+<div class="bg-purple-500/10 text-purple-600 p-2 rounded-lg group-hover:bg-purple-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</div>
+<div>
+<p class="text-sm font-bold text-text-main-light dark:text-text-main-dark">Practice Interview</p>
+<p class="text-xs text-text-sec-light dark:text-text-sec-dark">Prepare for "Product Manager"</p>
+</div>
+</button>
+<button class="flex items-center gap-4 p-3 rounded-lg border border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark group transition-all text-left">
+<div class="bg-orange-500/10 text-orange-600 p-2 rounded-lg group-hover:bg-orange-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">find_in_page</span>
+</div>
+<div>
+<p class="text-sm font-bold text-text-main-light dark:text-text-main-dark">Scan New Job Description</p>
+<p class="text-xs text-text-sec-light dark:text-text-sec-dark">Tailor your resume instantly</p>
+</div>
+</button>
+</div>
+</div>
+</div>
+<!-- Recent Activity / Matches Section -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h2 class="text-text-main-light dark:text-text-main-dark text-lg font-bold leading-tight tracking-[-0.015em]">Recent Job Matches</h2>
+<a class="text-sm font-bold text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="overflow-x-auto rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-sm">
+<table class="w-full text-left text-sm whitespace-nowrap">
+<thead class="bg-background-light dark:bg-[#202b36] text-text-sec-light dark:text-text-sec-dark">
+<tr>
+<th class="px-6 py-4 font-medium">Role</th>
+<th class="px-6 py-4 font-medium">Company</th>
+<th class="px-6 py-4 font-medium">Match Score</th>
+<th class="px-6 py-4 font-medium">Status</th>
+<th class="px-6 py-4 font-medium text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark">
+<!-- Row 1 -->
+<tr class="hover:bg-background-light dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 font-medium text-text-main-light dark:text-text-main-dark">Senior Product Designer</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-gray-100 flex items-center justify-center bg-cover bg-center" data-alt="Company logo TechCorp" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDWZ_INkrYFdUa655kl6XbBe7yP2S_sKOeiC3xvaUMdBOUbTmxMwwAMyJ5GByb8flgQ8Xb0StVXCZbU6w_JvL_3UpoO_r7cyKr1_pKOGeF9VVba3IEWPlbzUDZm4j4_dqY2cwvmfSBZhIWtZrF1vJjCm-Cce-WI376ltXswCuNHByr30Fg5hD7rMpiP9oexU2zPUlRFivPFRspPOmuWD_OH2ViNYVQPbcVdkTPumTULhqKVrsJLSi934CaGs4k-MlAzOYn8mXcGlE8");'></div>
+<span class="text-text-main-light dark:text-text-main-dark">TechCorp Inc.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-700 dark:text-green-400">
+                                            98% Match
+                                        </span>
+</td>
+<td class="px-6 py-4 text-text-sec-light dark:text-text-sec-dark">New Match</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold hover:text-blue-600">Apply Now</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-background-light dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 font-medium text-text-main-light dark:text-text-main-dark">UX Researcher</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-gray-100 flex items-center justify-center bg-cover bg-center" data-alt="Company logo DataFlow" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCKhBPiIj2Ctr7p07pRacqVDNJJbGDrCyEUPfLdk_Urgo5PC4CtRscUhViNH8_P8vZVOAzLh4jEuMzBBed3NWmduafv99h5jysSwKke-mQoukuM-BW90jGQC1g5DoWFajkDgNLYk8K5jw4I4Ntju0xIh8F6f5bQkeTYos9iEHZJXerTG3TVEFvGNUv7KDUiySxTD90OUnksJwYmMhvQlXpUJnf-fgb6ivTKSm-co4MDnHpsVImBfpyK5t8EdJFreVjqoQTewNP0oVw");'></div>
+<span class="text-text-main-light dark:text-text-main-dark">DataFlow Systems</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-700 dark:text-green-400">
+                                            92% Match
+                                        </span>
+</td>
+<td class="px-6 py-4 text-text-sec-light dark:text-text-sec-dark">Applied 2d ago</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-sec-light dark:text-text-sec-dark font-medium hover:text-text-main-light dark:hover:text-text-main-dark">Details</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-background-light dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 font-medium text-text-main-light dark:text-text-main-dark">Product Manager</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-gray-100 flex items-center justify-center bg-cover bg-center" data-alt="Company logo Innovate" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC_vbK5DvA2xpynVutKXoXS0xZ1Ed8WJx_WwKwvrsn2l99TIXcPz7X0trRNxtVUi_T70YiFHyoM2psaGMd8TZpbZ4g7ei9Zz6dJSKKEDv0nbXrAP3-y0lpVP7aJINiVH_aXzVI307wt0ZHZOVm0h38PjD11-Tpu0WankG7RCOQ6NF9DtUt-AF_Yqebl6EPZUAIuGsDj40qy-Zcu_Wt2bgwIuQSHMUtGbw8e0MYAX-njviRCdsjASAdFaFpnCyffNetSE2yU6vssaAo");'></div>
+<span class="text-text-main-light dark:text-text-main-dark">Innovate Labs</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-700 dark:text-yellow-400">
+                                            85% Match
+                                        </span>
+</td>
+<td class="px-6 py-4 text-text-sec-light dark:text-text-sec-dark">Draft Saved</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold hover:text-blue-600">Resume Draft</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="h-10"></div> <!-- Spacing at bottom -->
+</div>
+</main>
+</div>
+</body></html>
